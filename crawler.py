@@ -67,6 +67,7 @@ class XKeywordCrawler:
         self.seen_ids: set[str] = set()
         self._using_cookies = False
         self._credential_login_attempted = False
+        self.partial_error: str | None = None
 
     @property
     def _secrets(self) -> tuple[str | None, ...]:
@@ -223,6 +224,7 @@ class XKeywordCrawler:
                 ) from error
             except Exception as error:
                 print(f"[ERROR] 다음 페이지 요청 실패: {self._error_text(error)}")
+                self.partial_error = self._error_text(error)
                 break
             page_number += 1
 

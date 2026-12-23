@@ -1,0 +1,10 @@
+{
+  "sources": [{"handle":"DarkWebInformer","enabled":true},{"handle":"DailyDarkWeb","enabled":true}],
+  "korea_keywords": ["🇰🇷", "South Korea", "South Korean", "Republic of Korea", "Korea", "Korean", "대한민국", "한국"],
+  "data_terms": ["database", "customer data", "personal data", "records", "데이터", "개인정보"],
+  "sale_terms": ["for sale", "selling", "listed for sale", "asking price", "asking $", "판매"],
+  "breach_terms": ["data breach", "breach", "leaked", "exposed", "stolen data", "유출", "침해"],
+  "ransom_terms": ["ransomware", "ransom", "extortion", "랜섬웨어"],
+  "access_terms": ["initial access", "network access", "rdp access", "selling access", "접근권"],
+  "max_results_per_query": 200
+}
