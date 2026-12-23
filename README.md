@@ -1,5 +1,20 @@
 # X Keyword Crawler
 
+## 한국 관련 CTI 통계 대시보드
+
+기존 키워드 수집기와 별도로, `cti_config.json`에 지정된 활성 정보원을 검색하고 결과를 `data/cti.sqlite3`에 누적합니다. 계정, 한국 관련 키워드 및 자동 분류 키워드는 이 파일에서 수정할 수 있습니다. 대시보드는 한국 시간 기준으로 기간별 게시물 통계와 검토 화면을 제공합니다.
+
+이미 작동하는 `.venv-twifork` 환경이 있다면 PowerShell에서 다음을 실행하세요.
+
+```powershell
+.\.venv-twifork\Scripts\python.exe -m pip install -r requirements-dashboard.txt
+.\.venv-twifork\Scripts\python.exe -m streamlit run dashboard.py
+```
+
+새 환경에서는 Python 3.13으로 가상환경을 만들고 `python-dotenv`, `twifork==2.5.0`, `requirements-dashboard.txt`의 패키지를 설치하세요. 기존 `requirements.txt`는 원래 수집기용 `twikit==2.3.3`을 지정하므로 현재 twifork 환경에 그대로 재설치하지 마세요. `.env` 또는 기존 쿠키 설정을 사용하며 민감한 값은 공유하지 마세요.
+
+수집 기간과 조회 기간은 별개입니다. 검색은 정보원별·키워드별로 실행하고, 게시일은 한국 시간으로 필터링합니다. 검색 응답과 검색어, 페이지 상한 때문에 빠진 게시물이 있을 수 있습니다. 설정 파일의 `max_results_per_query`는 검색어당 상한이며 도달하면 일부 실패로 표시합니다. 통계는 수집된 게시물 수이지 검증된 사건 수가 아닙니다. 자동 분류는 키워드 기반 후보이며 검토 화면에서 수정할 수 있습니다.
+
 `twikit`을 사용해 X(Twitter)의 공개 게시글을 키워드로 검색하고 CSV와 JSON으로 저장하는 터미널 프로그램입니다.
 
 ## 작동 과정
